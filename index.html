@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIBU Program - Infographic Appendix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-node {
+            border: 2px solid #1F8A70;
+            background-color: #ffffff;
+            color: #00425A;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            flex: 1;
+            min-width: 120px;
+        }
+        .flowchart-arrow {
+            font-size: 2.5rem;
+            color: #FC7300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50" style="background-color: #F0F8FF;">
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2" style="color: #00425A;">RIBU (Rise for Bunyu) Program</h1>
+            <p class="text-lg md:text-xl" style="color: #1F8A70;">A Visual Appendix for a Sustainable Economic Transition</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #00425A;">Section 1: The Bunyu Challenge: An Economy at a Crossroads</h2>
+                <p class="text-center text-gray-600 mb-8">Bunyu's economy is heavily reliant on a declining oil and gas sector, posing significant risks to local livelihoods. The data below illustrates the urgency of the situation and the need for economic diversification.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                <h3 class="text-xl font-semibold mb-2" style="color: #00425A;">Declining Oil & Gas Production</h3>
+                <p class="text-gray-600 mb-4 text-sm">Production has seen a steady decline over the last five years due to mature fields and rising operational costs, signaling the end of an era.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="oilProductionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                <h3 class="text-xl font-semibold mb-2" style="color: #00425A;">Economic Dependency on Oil & Gas</h3>
+                <p class="text-gray-600 mb-4 text-sm">The sector dominates the local economy, accounting for the vast majority of employment and regional income, making the community vulnerable to operational collapse.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="economicDependencyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6 mt-8">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #00425A;">Section 2: The RIBU Solution: A Blue Carbon Economy</h2>
+                <p class="text-center text-gray-600 mb-8">The RIBU program leverages Bunyu's vast potential for seaweed cultivation, creating a dual-value proposition: a profitable commodity and a powerful tool for carbon sequestration, tapping into a rapidly growing global market.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                <h3 class="text-xl font-semibold mb-2" style="color: #00425A;">Seaweed's Dual Value Streams</h3>
+                <p class="text-gray-600 mb-4 text-sm">The program generates revenue from both direct sales of seaweed products and the monetization of high-value carbon credits, creating a resilient economic model.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="seaweedValueChart"></canvas>
+                </div>
+            </div>
+
+             <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                <h3 class="text-xl font-semibold mb-2" style="color: #00425A;">Global Demand for Carbon Credits</h3>
+                <p class="text-gray-600 mb-4 text-sm">The voluntary carbon market is projected to grow exponentially as more corporations commit to net-zero emission targets, ensuring long-term demand for RIBU's credits.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="carbonMarketChart"></canvas>
+                </div>
+            </div>
+
+             <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6 mt-8">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #00425A;">Section 3: Program Mechanics & Implementation</h2>
+                <p class="text-center text-gray-600 mb-8">RIBU establishes a self-sustaining ecosystem that connects local community efforts with global environmental markets through a clear, phased approach.</p>
+                <h3 class="text-xl font-semibold mb-6 text-center" style="color: #00425A;">RIBU Program Value Chain</h3>
+                <div class="w-full overflow-x-auto">
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                        <div class="flowchart-node">Community Cultivation & Empowerment</div>
+                        <div class="flowchart-arrow transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="flowchart-node">Carbon Sequestration & Measurement</div>
+                        <div class="flowchart-arrow transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="flowchart-node">Verification & Credit Issuance</div>
+                         <div class="flowchart-arrow transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="flowchart-node">Carbon Credit Monetization</div>
+                        <div class="flowchart-arrow transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="flowchart-node">Reinvestment & Community Benefit</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6 mt-8">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #00425A;">Section 4: Projected Impact & Long-Term Vision</h2>
+                 <p class="text-center text-gray-600 mb-8">The program is designed not just for immediate economic relief but to build a lasting, sustainable, and knowledge-based economy for Bunyu's future generations.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                <h3 class="text-xl font-semibold mb-2" style="color: #00425A;">Projected Local Income Growth</h3>
+                <p class="text-gray-600 mb-4 text-sm">The RIBU program is forecast to reverse the economic decline, creating sustainable growth in local household income compared to the baseline 'do-nothing' scenario.</p>
+                <div class="chart-container flex-grow">
+                    <canvas id="incomeProjectionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                 <h3 class="text-xl font-semibold mb-2" style="color: #00425A;">RIBU Program Development Timeline</h3>
+                <p class="text-gray-600 mb-4 text-sm">The program will be implemented in three key phases, evolving from community empowerment to a stable economic contributor and finally a regional research hub.</p>
+                <div class="relative mt-4">
+                    <div class="border-l-4 h-full border-gray-300 absolute top-0" style="left: 1.25rem;"></div>
+                    <div class="mb-8 pl-12 relative">
+                        <div class="absolute top-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style="left: -0.2rem; background-color: #1F8A70;">1</div>
+                        <h4 class="font-bold text-lg" style="color: #00425A;">Phase 1: Empowerment (Years 1-2)</h4>
+                        <p class="text-gray-600">Community training, establishing cultivation sites, and securing initial partnerships for carbon credit offtake.</p>
+                    </div>
+                    <div class="mb-8 pl-12 relative">
+                        <div class="absolute top-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style="left: -0.2rem; background-color: #BFDB38; color: #00425A;">2</div>
+                        <h4 class="font-bold text-lg" style="color: #00425A;">Phase 2: Stabilization (Years 3-5)</h4>
+                        <p class="text-gray-600">Scaling up production, achieving stable carbon credit issuance, and establishing a local processing facility.</p>
+                    </div>
+                    <div class="pl-12 relative">
+                        <div class="absolute top-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style="left: -0.2rem; background-color: #FC7300;">3</div>
+                        <h4 class="font-bold text-lg" style="color: #00425A;">Phase 3: Research Hub (Years 5+)</h4>
+                        <p class="text-gray-600">Developing a research and learning center for blue carbon, attracting students, and fostering innovation in renewable energy.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const processLabel = (label) => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    for (const word of words) {
+                        if ((currentLine + word).length > 16) {
+                            lines.push(currentLine.trim());
+                            currentLine = '';
+                        }
+                        currentLine += word + ' ';
+                    }
+                    lines.push(currentLine.trim());
+                    return lines;
+                }
+                return label;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const chartColors = {
+                darkBlue: '#00425A',
+                green: '#1F8A70',
+                lime: '#BFDB38',
+                orange: '#FC7300'
+            };
+
+            const defaultChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                         grid: {
+                            color: '#e0e0e0'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            };
+
+            const oilProductionCtx = document.getElementById('oilProductionChart').getContext('2d');
+            new Chart(oilProductionCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024', '2025 (Est.)'],
+                    datasets: [{
+                        label: 'Oil Production (Barrels/Day)',
+                        data: [12000, 11500, 9800, 8500, 7200],
+                        borderColor: chartColors.orange,
+                        backgroundColor: 'rgba(252, 115, 0, 0.2)',
+                        fill: true,
+                        tension: 0.4,
+                    }]
+                },
+                options: defaultChartOptions
+            });
+
+            const economicDependencyCtx = document.getElementById('economicDependencyChart').getContext('2d');
+            new Chart(economicDependencyCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Oil & Gas Sector', 'Other Sectors (Fisheries, Services)'],
+                    datasets: [{
+                        label: 'Economic Contribution',
+                        data: [85, 15],
+                        backgroundColor: [chartColors.darkBlue, chartColors.lime],
+                        hoverOffset: 4
+                    }]
+                },
+                 options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                     plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                             callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const seaweedValueCtx = document.getElementById('seaweedValueChart').getContext('2d');
+            new Chart(seaweedValueCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Direct Commodity Sales', 'Carbon Credit Value'],
+                    datasets: [{
+                        label: 'Potential Annual Value (USD)',
+                        data: [1500000, 2500000],
+                        backgroundColor: [chartColors.green, chartColors.darkBlue],
+                        borderColor: [chartColors.green, chartColors.darkBlue],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { title: tooltipTitleCallback }}
+                    }
+                }
+            });
+
+            const carbonMarketCtx = document.getElementById('carbonMarketChart').getContext('2d');
+            new Chart(carbonMarketCtx, {
+                type: 'line',
+                 data: {
+                    labels: ['2022', '2023', '2024', '2025', '2026', '2027', '2030 (Proj.)'],
+                    datasets: [{
+                        label: 'Market Size (Billion USD)',
+                        data: [2, 4.5, 7, 10, 15, 22, 50],
+                        borderColor: chartColors.green,
+                        backgroundColor: 'rgba(31, 138, 112, 0.2)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: defaultChartOptions
+            });
+            
+            const incomeProjectionCtx = document.getElementById('incomeProjectionChart').getContext('2d');
+            new Chart(incomeProjectionCtx, {
+                type: 'line',
+                 data: {
+                    labels: ['Year 0', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                    datasets: [{
+                        label: 'With RIBU Program',
+                        data: [400, 450, 550, 680, 800, 950],
+                        borderColor: chartColors.green,
+                        backgroundColor: 'transparent',
+                        tension: 0.4
+                    }, {
+                        label: 'Without RIBU (Baseline)',
+                        data: [400, 380, 350, 320, 280, 250],
+                        borderColor: chartColors.orange,
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    }]
+                },
+                 options: {
+                    ...defaultChartOptions,
+                    scales: {
+                        y: {
+                            ...defaultChartOptions.scales.y,
+                            title: {
+                                display: true,
+                                text: 'Avg. Monthly Household Income (USD)'
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
